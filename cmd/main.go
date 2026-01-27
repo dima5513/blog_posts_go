@@ -4,7 +4,9 @@ import (
 	"log"
 
 	"github.com/dima5513/posts-blog/internal/config"
+	"github.com/dima5513/posts-blog/internal/server"
 	"github.com/dima5513/posts-blog/pkg/database"
+	"github.com/labstack/echo/v5"
 )
 
 func main() {
@@ -16,5 +18,9 @@ func main() {
 	if err := database.InitDB(); err != nil {
 		log.Fatal("failed connection to database: ", err)
 	}
+
+	s := server.New(echo.New(), config.EnvConfig.Server.Port)
+
+	s.Start()
 
 }
