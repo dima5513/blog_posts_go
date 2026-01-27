@@ -13,10 +13,10 @@ type ServerEnvironments struct {
 }
 
 type JwtEnvironments struct {
-	AccessTokenExpiresHours  int
-	RefreshTokenExpiresHours int
-	AccessTokenSecretKey     string
-	RefreshTokenSecretKey    string
+	AccessTokenExpiresHours int
+	RefreshTokenExpiresDays int
+	AccessTokenSecretKey    string
+	RefreshTokenSecretKey   string
 }
 
 type DatabaseEnvironments struct {
@@ -61,10 +61,10 @@ func InitConfig() error {
 		},
 		Server: ServerEnvironments{Port: getEnv("BACKEND_API_PORT")},
 		Jwt: JwtEnvironments{
-			AccessTokenExpiresHours:  jwtAccessTokenExpiresHours,
-			RefreshTokenExpiresHours: jwtRefreshTokenExpiresDays,
-			AccessTokenSecretKey:     getEnv("JWT_ACCESS_TOKEN_SECRET_KEY"),
-			RefreshTokenSecretKey:    getEnv("JWT_REFRESH_TOKEN_SECRET_KEY"),
+			AccessTokenExpiresHours: jwtAccessTokenExpiresHours,
+			RefreshTokenExpiresDays: jwtRefreshTokenExpiresDays,
+			AccessTokenSecretKey:    getEnv("JWT_ACCESS_TOKEN_SECRET_KEY"),
+			RefreshTokenSecretKey:   getEnv("JWT_REFRESH_TOKEN_SECRET_KEY"),
 		},
 	}
 
