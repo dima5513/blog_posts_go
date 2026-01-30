@@ -23,7 +23,7 @@ func InitDB() error {
 	once.Do(func() {
 
 		pool, poolError := pgxpool.New(context.Background(), getDatabaseConnectionString())
-		if err != nil {
+		if poolError != nil {
 			err = poolError
 		}
 
