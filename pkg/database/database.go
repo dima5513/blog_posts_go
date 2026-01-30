@@ -45,9 +45,9 @@ func Close() {
 
 func getDatabaseConnectionString() string {
 	return fmt.Sprintf("postgres://%s:%s@%s:%s/%s",
-		config.EnvConfig.Database.PostgresHost,
-		config.EnvConfig.Database.PostgresPort,
 		config.EnvConfig.Database.PostgresUser,
 		config.EnvConfig.Database.PostgresPassword,
+		config.EnvConfig.Database.PostgresHost,
+		config.EnvConfig.Database.PostgresPort,
 		config.EnvConfig.Database.PostgresDatabase)
 }
