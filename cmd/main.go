@@ -19,6 +19,8 @@ func main() {
 		log.Fatal("failed connection to database: ", err)
 	}
 
+	defer database.Close()
+
 	s := server.New(echo.New(), config.EnvConfig.Server.Port)
 
 	s.Start()
