@@ -22,11 +22,7 @@ func NewAuthHandler(authService AuthService) *AuthHandler {
 
 func (h *AuthHandler) Register(ctx *echo.Context) error {
 
-	var dto RegisterRequestDto
-
-	if err := ctx.Bind(&dto); err != nil {
-		return ctx.String(http.StatusBadRequest, "invalid json")
-	}
+	dto := ctx.Get("dto").(*RegisterRequestDto)
 
 	u, err := h.authService.Register(context.Background(), dto.Email, dto.Username, dto.Password)
 
@@ -45,11 +41,8 @@ func (h *AuthHandler) Register(ctx *echo.Context) error {
 }
 
 func (h *AuthHandler) Login(ctx *echo.Context) error {
-	var dto LoginRequestDto
 
-	if err := ctx.Bind(&dto); err != nil {
-		return ctx.String(http.StatusBadRequest, "invalid json")
-	}
+	dto := ctx.Get("dto").(*LoginRequestDto)
 
 	tokensMap, err := h.authService.Login(context.Background(), dto.Email, dto.Password)
 
