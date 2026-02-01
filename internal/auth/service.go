@@ -1,0 +1,12 @@
+package auth
+
+import (
+	"context"
+
+	"github.com/dima5513/posts-blog/internal/user"
+)
+
+type AuthService interface {
+	Login(ctx context.Context, email, password string) (map[string]string, error)
+	Register(ctx context.Context, email, username, password string) (*user.User, error)
+}
