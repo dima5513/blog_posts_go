@@ -3,12 +3,12 @@ package auth
 import (
 	"context"
 	"errors"
-	"fmt"
 	"net/http"
 	"time"
 
 	"github.com/dima5513/posts-blog/internal/domain/user"
 	"github.com/dima5513/posts-blog/internal/shared/config"
+	"github.com/dima5513/posts-blog/internal/shared/http_errors"
 	"github.com/labstack/echo/v5"
 )
 
@@ -33,12 +33,11 @@ func (h *AuthHandler) Register(ctx *echo.Context) error {
 	if err != nil {
 		switch {
 		case errors.Is(err, user.ErrEmailAlreadyExist):
-			return ctx.String(http.StatusBadRequest, user.ErrEmailAlreadyExist.Error())
+			return http_errors.BadRequest(ctx, user.ErrEmailAlreadyExist)
 		case errors.Is(err, user.ErrUsernameAlreadyExist):
-			return ctx.String(http.StatusBadRequest, user.ErrUsernameAlreadyExist.Error())
+			return http_errors.BadRequest(ctx, user.ErrUsernameAlreadyExist)
 		}
-		fmt.Println(err)
-		return ctx.String(http.StatusInternalServerError, "internal server error")
+		return http_errors.InternalServerError(ctx)
 	}
 
 	return ctx.JSON(http.StatusCreated, u)
@@ -57,12 +56,12 @@ func (h *AuthHandler) Login(ctx *echo.Context) error {
 	if err != nil {
 		switch {
 		case errors.Is(err, user.ErrNotFound):
-			return ctx.String(http.StatusNotFound, user.ErrNotFound.Error())
+			return http_errors.NotFound(ctx, user.ErrNotFound)
 		case errors.Is(err, InvalidPassword):
-			return ctx.String(http.StatusBadRequest, InvalidPassword.Error())
+			return http_errors.BadRequest(ctx, InvalidPassword)
+		default:
+			return http_errors.InternalServerError(ctx)
 		}
-
-		return ctx.String(http.StatusInternalServerError, "internal server error")
 	}
 
 	accessTokenCookie := &http.Cookie{
