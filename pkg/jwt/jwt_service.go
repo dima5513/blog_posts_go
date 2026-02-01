@@ -33,9 +33,10 @@ type JwtClaims struct {
 
 func (js *jwtService) generateToken(userId, username, email, tokenType string, secretKey string, expiration time.Duration) (string, error) {
 	claims := JwtClaims{
-		UserId:   userId,
-		Username: username,
-		Email:    email,
+		UserId:    userId,
+		Username:  username,
+		Email:     email,
+		TokenType: tokenType,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(expiration)),
 			Issuer:    "blog-api",
