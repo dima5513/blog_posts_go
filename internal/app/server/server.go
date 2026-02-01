@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/dima5513/posts-blog/internal/domain/auth"
+	"github.com/dima5513/posts-blog/internal/shared/validators"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 )
@@ -24,6 +25,8 @@ func New(e *echo.Echo, port string) *Server {
 
 	e.Use(middleware.RequestLogger())
 	e.Use(middleware.Recover())
+
+	e.Validator = validators.NewDtoValidator()
 
 	return &Server{echo: e, port: port}
 }
