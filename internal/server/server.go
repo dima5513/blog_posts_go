@@ -10,13 +10,10 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/dima5513/posts-blog/internal/auth"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 )
-
-type RouteGroup interface {
-	AddRoutes(group *echo.Group)
-}
 
 type Server struct {
 	echo *echo.Echo
@@ -56,5 +53,7 @@ func (s *Server) Start() {
 }
 
 func (s *Server) initializeRoutes() {
-	_ = s.echo.Group("/api")
+	group := s.echo.Group("/api")
+
+	auth.AddRoutes(group.Group("/auth"))
 }
