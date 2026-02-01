@@ -35,7 +35,7 @@ func (h *AuthHandler) Register(ctx *echo.Context) error {
 		case errors.Is(err, user.ErrEmailAlreadyExist):
 			return ctx.String(http.StatusBadRequest, user.ErrEmailAlreadyExist.Error())
 		case errors.Is(err, user.ErrUsernameAlreadyExist):
-			return ctx.String(http.StatusBadRequest, user.ErrEmailAlreadyExist.Error())
+			return ctx.String(http.StatusBadRequest, user.ErrUsernameAlreadyExist.Error())
 		}
 		fmt.Println(err)
 		return ctx.String(http.StatusInternalServerError, "internal server error")
