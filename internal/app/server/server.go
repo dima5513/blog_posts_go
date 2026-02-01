@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/dima5513/posts-blog/internal/auth"
+	"github.com/dima5513/posts-blog/internal/domain/auth"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 )

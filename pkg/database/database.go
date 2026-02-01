@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/dima5513/posts-blog/internal/config"
+	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

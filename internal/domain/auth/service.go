@@ -3,7 +3,7 @@ package auth
 import (
 	"context"
 
-	"github.com/dima5513/posts-blog/internal/user"
+	"github.com/dima5513/posts-blog/internal/domain/user"
 )
 
 type AuthService interface {

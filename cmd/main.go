@@ -3,8 +3,8 @@ package main
 import (
 	"log"
 
-	"github.com/dima5513/posts-blog/internal/config"
-	"github.com/dima5513/posts-blog/internal/server"
+	"github.com/dima5513/posts-blog/internal/app/server"
+	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/dima5513/posts-blog/pkg/database"
 	"github.com/labstack/echo/v5"
 )

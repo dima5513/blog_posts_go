@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/dima5513/posts-blog/internal/config"
-	"github.com/dima5513/posts-blog/internal/user"
+	"github.com/dima5513/posts-blog/internal/domain/user"
+	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/labstack/echo/v5"
 )
 

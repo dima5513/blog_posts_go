@@ -1,8 +1,8 @@
 package auth
 
 import (
-	"github.com/dima5513/posts-blog/internal/config"
-	"github.com/dima5513/posts-blog/internal/user"
+	"github.com/dima5513/posts-blog/internal/domain/user"
+	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/dima5513/posts-blog/pkg/database"
 	"github.com/dima5513/posts-blog/pkg/jwt"
 	password_hash "github.com/dima5513/posts-blog/pkg/password-hash"
