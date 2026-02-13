@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 
+	_ "github.com/dima5513/posts-blog/docs"
 	"github.com/dima5513/posts-blog/internal/app/server"
 	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/dima5513/posts-blog/pkg/database"

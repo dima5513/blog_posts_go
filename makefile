@@ -20,3 +20,9 @@ migrate-status:
 .PHONY: migrate-create
 migrate-create:
 	goose -s -dir migrations create $(name) sql
+
+
+.PHONY: swagger-gen
+swagger-gen:
+	@echo "Generating Swagger documentation..."
+	swag init -g internal/shared/swagger/swagger.go -o docs
