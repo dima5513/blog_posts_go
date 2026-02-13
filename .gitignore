@@ -5,3 +5,8 @@
 ## environments
 **/.env
 **/.env.deploy
+
+# swagger
+docs/docs.go
+docs/swagger.json
+docs/swagger.yaml
