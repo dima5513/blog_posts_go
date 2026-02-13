@@ -20,11 +20,15 @@ func NewAuthHandler(authService AuthService) *AuthHandler {
 	return &AuthHandler{authService: authService}
 }
 
+// @Param body body RegisterRequestDto true "User register data"
+// @Tags auth
+// @Router /api/auth/register [post]
+// @Success 201
 func (h *AuthHandler) Register(ctx *echo.Context) error {
 
 	dto := ctx.Get("dto").(*RegisterRequestDto)
 
-	u, err := h.authService.Register(context.Background(), dto.Email, dto.Username, dto.Password)
+	_, err := h.authService.Register(context.Background(), dto.Email, dto.Username, dto.Password)
 
 	if err != nil {
 		switch {
@@ -36,10 +40,14 @@ func (h *AuthHandler) Register(ctx *echo.Context) error {
 		return http_errors.InternalServerError(ctx)
 	}
 
-	return ctx.JSON(http.StatusCreated, u)
+	return ctx.JSON(http.StatusCreated, nil)
 
 }
 
+// @Param body body LoginRequestDto true "User login data"
+// @Tags auth
+// @Router /api/auth/login [post]
+// @Success 204
 func (h *AuthHandler) Login(ctx *echo.Context) error {
 
 	dto := ctx.Get("dto").(*LoginRequestDto)
