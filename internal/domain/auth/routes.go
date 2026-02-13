@@ -2,7 +2,6 @@ package auth
 
 import (
 	"github.com/dima5513/posts-blog/internal/domain/user"
-	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/dima5513/posts-blog/internal/shared/middleware"
 	"github.com/dima5513/posts-blog/pkg/database"
 	"github.com/dima5513/posts-blog/pkg/jwt"
@@ -10,17 +9,11 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
-func AddRoutes(group *echo.Group) {
+func AddRoutes(group *echo.Group, jwtService jwt.JwtService) {
 
 	db := database.GetDatabase()
 
 	passwordHashService := password_hash.NewPasswordHashService()
-
-	jwtService := jwt.NewJwtService(
-		config.EnvConfig.Jwt.AccessTokenSecretKey,
-		config.EnvConfig.Jwt.RefreshTokenSecretKey,
-		config.EnvConfig.Jwt.AccessTokenExpiresHours,
-		config.EnvConfig.Jwt.RefreshTokenExpiresDays)
 
 	userRepository := user.NewUserRepository(db)
 

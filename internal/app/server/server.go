@@ -11,8 +11,10 @@ import (
 	"time"
 
 	"github.com/dima5513/posts-blog/internal/domain/auth"
+	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/dima5513/posts-blog/internal/shared/swagger"
 	"github.com/dima5513/posts-blog/internal/shared/validators"
+	"github.com/dima5513/posts-blog/pkg/jwt"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 )
@@ -61,5 +63,11 @@ func (s *Server) Start() {
 func (s *Server) initializeRoutes() {
 	group := s.echo.Group("/api")
 
-	auth.AddRoutes(group.Group("/auth"))
+	jwtService := jwt.NewJwtService(
+		config.EnvConfig.Jwt.AccessTokenSecretKey,
+		config.EnvConfig.Jwt.RefreshTokenSecretKey,
+		config.EnvConfig.Jwt.AccessTokenExpiresHours,
+		config.EnvConfig.Jwt.RefreshTokenExpiresDays)
+
+	auth.AddRoutes(group.Group("/auth"), jwtService)
 }
