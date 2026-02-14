@@ -12,7 +12,7 @@ func AuthAccessGuard(jwtService jwt.JwtService) echo.MiddlewareFunc {
 
 			token, err := c.Cookie("access_token")
 
-			if err != nil {
+			if token == nil || err != nil {
 				return http_errors.Unauthorized(c)
 			}
 
