@@ -69,18 +69,20 @@ func (h *AuthHandler) Login(ctx *echo.Context) error {
 		Name:     "access_token",
 		Value:    tokensMap["access_token"],
 		Expires:  time.Now().Add(time.Hour * time.Duration(config.EnvConfig.Jwt.AccessTokenExpiresHours)),
-		Secure:   true,
+		Path:     "/",
+		Secure:   false,
 		HttpOnly: true,
-		SameSite: 0,
+		SameSite: http.SameSiteLaxMode,
 	}
 
 	refreshTokenCookie := &http.Cookie{
 		Name:     "refresh_token",
 		Value:    tokensMap["refresh_token"],
 		Expires:  time.Now().Add(time.Hour * 24 * time.Duration(config.EnvConfig.Jwt.RefreshTokenExpiresDays)),
-		Secure:   true,
+		Path:     "/",
+		Secure:   false,
 		HttpOnly: true,
-		SameSite: 0,
+		SameSite: http.SameSiteLaxMode,
 	}
 
 	ctx.SetCookie(accessTokenCookie)
