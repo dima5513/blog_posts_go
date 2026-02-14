@@ -46,13 +46,13 @@ func (r *userRepository) Create(ctx context.Context, email, username, hashPasswo
 }
 
 func (r *userRepository) GetById(ctx context.Context, id uuid.UUID) (*User, error) {
-	query := "SELECT FROM users WHERE id = $1"
+	query := "SELECT id, email, username, hash_password, created_at, updated_at FROM users WHERE id = $1"
 
 	var user User
 
-	if err := r.db.Pool.QueryRow(ctx, query, id).Scan(&user.Id, &user.Email, &user.Username, &user.CreatedAt, &user.UpdatedAt); err != nil {
+	if err := r.db.Pool.QueryRow(ctx, query, id).Scan(&user.Id, &user.Email, &user.Username, &user.HashPassword, &user.CreatedAt, &user.UpdatedAt); err != nil {
 
-		if errors.As(err, &pgx.ErrNoRows) {
+		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, ErrNotFound
 		}
 
