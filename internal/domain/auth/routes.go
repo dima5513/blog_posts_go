@@ -23,4 +23,5 @@ func AddRoutes(group *echo.Group, jwtService jwt.JwtService) {
 
 	group.POST("/register", authHandler.Register, middleware.ValidateDto[RegisterRequestDto])
 	group.POST("/login", authHandler.Login, middleware.ValidateDto[LoginRequestDto])
+	group.GET("/refresh", authHandler.RefreshToken, middleware.AuthRefreshGuard(jwtService))
 }

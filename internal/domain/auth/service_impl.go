@@ -58,3 +58,8 @@ func (a *authService) Register(ctx context.Context, email, username, password st
 
 	return user, nil
 }
+
+func (a *authService) RefreshToken(ctx context.Context, userId, email, username string) (string, error) {
+
+	return a.jwtService.GenerateAccessToken(userId, username, email)
+}

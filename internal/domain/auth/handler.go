@@ -9,6 +9,7 @@ import (
 	"github.com/dima5513/posts-blog/internal/domain/user"
 	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/dima5513/posts-blog/internal/shared/http_errors"
+	"github.com/dima5513/posts-blog/pkg/jwt"
 	"github.com/labstack/echo/v5"
 )
 
@@ -89,4 +90,34 @@ func (h *AuthHandler) Login(ctx *echo.Context) error {
 	ctx.SetCookie(refreshTokenCookie)
 
 	return ctx.NoContent(http.StatusNoContent)
+}
+
+// @Description Обновление токена
+// @Tags auth
+// @Success 204
+// @Router /api/auth/refresh [get]
+func (h *AuthHandler) RefreshToken(ctx *echo.Context) error {
+
+	userClaims := ctx.Get("user_claims").(*jwt.JwtClaims)
+
+	token, err := h.authService.RefreshToken(context.Background(), userClaims.UserId, userClaims.Email, userClaims.Username)
+
+	if err != nil {
+		return http_errors.InternalServerError(ctx)
+	}
+
+	accessTokenCookie := &http.Cookie{
+		Name:     "access_token",
+		Value:    token,
+		Expires:  time.Now().Add(time.Hour * time.Duration(config.EnvConfig.Jwt.AccessTokenExpiresHours)),
+		Path:     "/",
+		Secure:   false,
+		HttpOnly: true,
+		SameSite: http.SameSiteLaxMode,
+	}
+
+	ctx.SetCookie(accessTokenCookie)
+
+	return ctx.NoContent(http.StatusNoContent)
+
 }
