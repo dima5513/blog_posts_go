@@ -34,11 +34,11 @@ func (h *UserHandler) GetMe(ctx *echo.Context) error {
 	}
 
 	return ctx.JSON(http.StatusOK, UserResponseDto{
-		Id:        user.Id.String(),
+		Id:        user.Id,
 		Email:     user.Email,
 		Username:  user.Username,
-		CreatedAt: user.CreatedAt.String(),
-		UpdatedAt: user.UpdatedAt.String(),
+		CreatedAt: user.CreatedAt.UTC(),
+		UpdatedAt: user.UpdatedAt.UTC(),
 	})
 
 }
