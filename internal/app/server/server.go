@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/dima5513/posts-blog/internal/domain/auth"
+	"github.com/dima5513/posts-blog/internal/domain/user"
 	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/dima5513/posts-blog/internal/shared/swagger"
 	"github.com/dima5513/posts-blog/internal/shared/validators"
@@ -70,4 +71,5 @@ func (s *Server) initializeRoutes() {
 		config.EnvConfig.Jwt.RefreshTokenExpiresDays)
 
 	auth.AddRoutes(group.Group("/auth"), jwtService)
+	user.AddRoutes(group.Group("/users"), jwtService)
 }
