@@ -75,8 +75,6 @@ func (r *userRepository) GetByEmail(ctx context.Context, email string) (*User, e
 			return nil, ErrNotFound
 		}
 
-		fmt.Println(err)
-
 		return nil, err
 
 	}

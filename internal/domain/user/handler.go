@@ -2,7 +2,6 @@ package user
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"github.com/dima5513/posts-blog/internal/shared/http_errors"
@@ -24,12 +23,9 @@ func NewUserHandler(userService UserService) *UserHandler {
 func (h *UserHandler) GetMe(ctx *echo.Context) error {
 	userClaims := ctx.Get("user_claims").(*jwt.JwtClaims)
 
-	fmt.Printf("user claims: %v\n", userClaims)
-
 	user, err := h.userService.GetById(context.Background(), userClaims.UserId)
 
 	if err != nil {
-		fmt.Println(err)
 		return http_errors.InternalServerError(ctx)
 	}
 
