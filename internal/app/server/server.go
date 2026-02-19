@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/dima5513/posts-blog/internal/domain/auth"
+	"github.com/dima5513/posts-blog/internal/domain/post"
 	"github.com/dima5513/posts-blog/internal/domain/user"
 	"github.com/dima5513/posts-blog/internal/shared/config"
 	"github.com/dima5513/posts-blog/internal/shared/swagger"
@@ -72,4 +73,5 @@ func (s *Server) initializeRoutes() {
 
 	auth.AddRoutes(group.Group("/auth"), jwtService)
 	user.AddRoutes(group.Group("/users"), jwtService)
+	post.AddRoutes(group.Group("/posts"), jwtService)
 }
