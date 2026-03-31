@@ -100,7 +100,7 @@ func (h *AuthHandler) RefreshToken(ctx *echo.Context) error {
 
 	userClaims := ctx.Get("user_claims").(*jwt.JwtClaims)
 
-	token, err := h.authService.RefreshToken(context.Background(), userClaims.UserId, userClaims.Email, userClaims.Username)
+	tokensPairMap, err := h.authService.RefreshToken(context.Background(), userClaims.UserId, userClaims.Email, userClaims.Username)
 
 	if err != nil {
 		return http_errors.InternalServerError(ctx)
@@ -108,7 +108,17 @@ func (h *AuthHandler) RefreshToken(ctx *echo.Context) error {
 
 	accessTokenCookie := &http.Cookie{
 		Name:     "access_token",
-		Value:    token,
+		Value:    tokensPairMap["access_token"],
+		Expires:  time.Now().Add(time.Hour * time.Duration(config.EnvConfig.Jwt.AccessTokenExpiresHours)),
+		Path:     "/",
+		Secure:   false,
+		HttpOnly: true,
+		SameSite: http.SameSiteLaxMode,
+	}
+
+	refreshTokenCookie := &http.Cookie{
+		Name:     "refresh_token",
+		Value:    tokensPairMap["refresh_token"],
 		Expires:  time.Now().Add(time.Hour * time.Duration(config.EnvConfig.Jwt.AccessTokenExpiresHours)),
 		Path:     "/",
 		Secure:   false,
@@ -117,6 +127,7 @@ func (h *AuthHandler) RefreshToken(ctx *echo.Context) error {
 	}
 
 	ctx.SetCookie(accessTokenCookie)
+	ctx.SetCookie(refreshTokenCookie)
 
 	return ctx.NoContent(http.StatusNoContent)
 
