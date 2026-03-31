@@ -3,18 +3,18 @@ package auth
 import (
 	"context"
 
-	user2 "github.com/dima5513/posts-blog/internal/domain/user"
+	"github.com/dima5513/posts-blog/internal/domain/user"
 	"github.com/dima5513/posts-blog/pkg/jwt"
 	password_hash "github.com/dima5513/posts-blog/pkg/password-hash"
 )
 
 type authService struct {
-	userRepository      user2.UserRepository
+	userRepository      user.UserRepository
 	passwordHashService password_hash.PasswordHashService
 	jwtService          jwt.JwtService
 }
 
-func NewAuthService(userRepository user2.UserRepository, passwordHashService password_hash.PasswordHashService, jwtService jwt.JwtService) AuthService {
+func NewAuthService(userRepository user.UserRepository, passwordHashService password_hash.PasswordHashService, jwtService jwt.JwtService) AuthService {
 	return &authService{userRepository: userRepository, passwordHashService: passwordHashService, jwtService: jwtService}
 }
 
@@ -42,7 +42,7 @@ func (a *authService) Login(ctx context.Context, email, password string) (map[st
 
 }
 
-func (a *authService) Register(ctx context.Context, email, username, password string) (*user2.User, error) {
+func (a *authService) Register(ctx context.Context, email, username, password string) (*user.User, error) {
 
 	hashPassword, err := a.passwordHashService.HashPassword(password)
 
