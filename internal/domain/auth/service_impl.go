@@ -28,7 +28,7 @@ func (a *authService) Login(ctx context.Context, email, password string) (map[st
 
 	isCorrect, err := a.passwordHashService.VerifyPassword(u.HashPassword, password)
 
-	if err != nil && !isCorrect {
+	if err != nil || !isCorrect {
 		return nil, InvalidPassword
 	}
 
@@ -50,7 +50,11 @@ func (a *authService) Register(ctx context.Context, email, username, password st
 		return nil, err
 	}
 
-	user, err := a.userRepository.Create(ctx, email, username, hashPassword)
+	user, err := a.userRepository.Create(ctx, user.CreateUserFields{
+		Username:     username,
+		Email:        email,
+		HashPassword: hashPassword,
+	})
 
 	if err != nil {
 		return nil, err

@@ -64,8 +64,8 @@ func (h *PostHandler) GetById(ctx *echo.Context) error {
 
 	if err != nil {
 		switch {
-		case errors.Is(err, ErrPostNotFound):
-			return http_errors.NotFound(ctx, ErrPostNotFound)
+		case errors.Is(err, ErrNotFound):
+			return http_errors.NotFound(ctx, ErrNotFound)
 		default:
 			return http_errors.InternalServerError(ctx)
 		}
@@ -147,8 +147,8 @@ func (h *PostHandler) UpdateById(ctx *echo.Context) error {
 	if err != nil {
 		fmt.Println(err)
 		switch {
-		case errors.Is(err, ErrPostNotFound):
-			return http_errors.BadRequest(ctx, ErrPostNotFound)
+		case errors.Is(err, ErrNotFound):
+			return http_errors.BadRequest(ctx, ErrNotFound)
 		default:
 			return http_errors.InternalServerError(ctx)
 		}
@@ -179,8 +179,8 @@ func (h *PostHandler) DeleteById(ctx *echo.Context) error {
 
 	if err != nil {
 		switch {
-		case errors.Is(err, ErrPostNotFound):
-			return http_errors.BadRequest(ctx, ErrPostNotFound)
+		case errors.Is(err, ErrNotFound):
+			return http_errors.BadRequest(ctx, ErrNotFound)
 		default:
 			return http_errors.InternalServerError(ctx)
 		}
