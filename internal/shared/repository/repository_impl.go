@@ -114,7 +114,7 @@ func (b *Base[T]) QueryOne(ctx context.Context, query string, args ...any) (*T, 
 			return nil, ErrNotFoundEntity
 		}
 
-		return nil, err
+		return nil, b.mapConstraintError(err)
 	}
 	return result, nil
 }
