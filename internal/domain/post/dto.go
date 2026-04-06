@@ -8,11 +8,11 @@ import (
 )
 
 type PostResponseDto struct {
-	Id        uuid.UUID `json:"id"`
+	Id        uuid.UUID `json:"id" format:"uuid"`
 	Content   string    `json:"content"`
-	AuthorId  uuid.UUID `json:"authorId"`
-	CreatedAt time.Time `json:"createdAt"`
-	UpdatedAt time.Time `json:"updatedAt"`
+	AuthorId  uuid.UUID `json:"authorId" format:"uuid"`
+	CreatedAt time.Time `json:"createdAt" format:"date-time"`
+	UpdatedAt time.Time `json:"updatedAt" format:"date-time"`
 }
 
 type CreatePostRequestDto struct {
