@@ -15,7 +15,7 @@ func AddRoutes(group *echo.Group, jwtService jwt.JwtService) {
 
 	passwordHashService := password_hash.NewPasswordHashService()
 
-	userRepository := user.NewUserRepository(db)
+	userRepository := user.NewUserRepository(db.Pool)
 
 	authService := NewAuthService(userRepository, passwordHashService, jwtService)
 

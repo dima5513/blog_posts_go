@@ -13,7 +13,7 @@ type postRepository struct {
 	*repository.Base[Post]
 }
 
-func NewPostRepository(db *database.Database) PostRepository {
+func NewPostRepository(db database.Querier) PostRepository {
 	base := repository.NewBaseRepository[Post](db, "posts")
 
 	base.Constraints = map[string]error{}

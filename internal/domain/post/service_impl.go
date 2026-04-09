@@ -18,10 +18,12 @@ func NewPostService(postRepository PostRepository) PostService {
 }
 
 func (s *postService) Create(ctx context.Context, authorId uuid.UUID, content string) (*Post, error) {
+
 	return s.postRepository.Create(ctx, CreatePostFields{
 		Content:  content,
 		AuthorId: authorId,
 	})
+
 }
 
 func (s *postService) GetById(ctx context.Context, postId uuid.UUID) (*Post, error) {

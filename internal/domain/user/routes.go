@@ -11,7 +11,7 @@ func AddRoutes(group *echo.Group, jwtService jwt.JwtService) {
 
 	db := database.GetDatabase()
 
-	ur := NewUserRepository(db)
+	ur := NewUserRepository(db.Pool)
 
 	us := NewUserService(ur)
 

@@ -13,7 +13,7 @@ type userRepository struct {
 	*repository.Base[User]
 }
 
-func NewUserRepository(db *database.Database) UserRepository {
+func NewUserRepository(db database.Querier) UserRepository {
 	base := repository.NewBaseRepository[User](db, "users")
 
 	base.Constraints = map[string]error{

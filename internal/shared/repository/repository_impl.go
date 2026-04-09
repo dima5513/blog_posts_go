@@ -13,11 +13,11 @@ import (
 
 type Base[T any] struct {
 	TableName   string
-	DB          *database.Database
+	DB          database.Querier
 	Constraints map[string]error
 }
 
-func NewBaseRepository[T any](db *database.Database, tableName string) *Base[T] {
+func NewBaseRepository[T any](db database.Querier, tableName string) *Base[T] {
 	return &Base[T]{
 		DB:        db,
 		TableName: tableName,
@@ -36,9 +36,12 @@ func (b *Base[T]) GetById(ctx context.Context, id uuid.UUID) (*T, error) {
 }
 
 func (b *Base[T]) DeleteById(ctx context.Context, id uuid.UUID) error {
+
+	db := database.GetQuerierFromContext(ctx, b.DB)
+
 	query := fmt.Sprintf("DELETE FROM %s WHERE id = $1", b.TableName)
 
-	commandTag, err := b.DB.Pool.Exec(ctx, query, id)
+	commandTag, err := db.Exec(ctx, query, id)
 
 	if err != nil {
 		return err
@@ -69,17 +72,6 @@ func (b *Base[T]) Create(ctx context.Context, fields Insertable) (*T, error) {
 	return b.QueryOne(ctx, query, values...)
 }
 
-func (b *Base[T]) mapConstraintError(err error) error {
-	var pgErr *pgconn.PgError
-	if errors.As(err, &pgErr) && pgErr.ConstraintName != "" {
-		if domainErr, ok := b.Constraints[pgErr.ConstraintName]; ok {
-			return domainErr
-		}
-		return ErrConstraintViolation{Constraint: pgErr.ConstraintName}
-	}
-	return err
-}
-
 func (b *Base[T]) UpdateById(ctx context.Context, id uuid.UUID, fields Updatable) (*T, error) {
 
 	columns, values := fields.UpdateColumns()
@@ -101,7 +93,9 @@ func (b *Base[T]) UpdateById(ctx context.Context, id uuid.UUID, fields Updatable
 
 func (b *Base[T]) QueryOne(ctx context.Context, query string, args ...any) (*T, error) {
 
-	rows, err := b.DB.Pool.Query(ctx, query, args...)
+	db := database.GetQuerierFromContext(ctx, b.DB)
+
+	rows, err := db.Query(ctx, query, args...)
 
 	if err != nil {
 		return nil, b.mapConstraintError(err)
@@ -121,11 +115,24 @@ func (b *Base[T]) QueryOne(ctx context.Context, query string, args ...any) (*T, 
 
 func (b *Base[T]) QueryMany(ctx context.Context, query string, args ...any) ([]T, error) {
 
-	rows, err := b.DB.Pool.Query(ctx, query, args...)
+	db := database.GetQuerierFromContext(ctx, b.DB)
+
+	rows, err := db.Query(ctx, query, args...)
 
 	if err != nil {
 		return nil, err
 	}
 
 	return pgx.CollectRows[T](rows, pgx.RowToStructByName[T])
+}
+
+func (b *Base[T]) mapConstraintError(err error) error {
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) && pgErr.ConstraintName != "" {
+		if domainErr, ok := b.Constraints[pgErr.ConstraintName]; ok {
+			return domainErr
+		}
+		return ErrConstraintViolation{Constraint: pgErr.ConstraintName}
+	}
+	return err
 }
