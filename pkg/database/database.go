@@ -6,11 +6,35 @@ import (
 	"sync"
 
 	"github.com/dima5513/posts-blog/internal/shared/config"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type Database struct {
 	Pool *pgxpool.Pool
+}
+
+type Querier interface {
+	Query(ctx context.Context, sql string, args ...any) (pgx.Rows, error)
+	Exec(ctx context.Context, sql string, args ...any) (pgconn.CommandTag, error)
+}
+
+type TransactionManager interface {
+	Do(context.Context, func(context.Context) error) error
+}
+
+type txKey struct{}
+
+func PutTxToContext(ctx context.Context, tx Querier) context.Context {
+	return context.WithValue(ctx, txKey{}, tx)
+}
+
+func GetQuerierFromContext(ctx context.Context, fallback Querier) Querier {
+	if val, ok := ctx.Value(txKey{}).(Querier); ok {
+		return val
+	}
+	return fallback
 }
 
 var (
