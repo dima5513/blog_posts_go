@@ -49,6 +49,13 @@ func InitDB() error {
 		pool, poolError := pgxpool.New(context.Background(), getDatabaseConnectionString())
 		if poolError != nil {
 			err = poolError
+			return
+		}
+
+		pingErr := pool.Ping(context.Background())
+		if pingErr != nil {
+			err = pingErr
+			return
 		}
 
 		instance = &Database{Pool: pool}
