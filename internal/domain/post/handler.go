@@ -74,7 +74,7 @@ func (h *PostHandler) GetById(ctx *echo.Context) error {
 	return ctx.JSON(http.StatusOK, PostResponseDto{
 		Id:        post.Id,
 		Content:   post.Content,
-		AuthorId:  post.Id,
+		AuthorId:  post.AuthorId,
 		CreatedAt: post.CreatedAt,
 		UpdatedAt: post.UpdatedAt,
 	})
@@ -118,7 +118,7 @@ func (h *PostHandler) GetAll(ctx *echo.Context) error {
 		postDtos = append(postDtos, PostResponseDto{
 			Id:        post.Id,
 			Content:   post.Content,
-			AuthorId:  post.Id,
+			AuthorId:  post.AuthorId,
 			CreatedAt: post.CreatedAt,
 			UpdatedAt: post.UpdatedAt,
 		})
@@ -157,7 +157,7 @@ func (h *PostHandler) UpdateById(ctx *echo.Context) error {
 	return ctx.JSON(http.StatusOK, PostResponseDto{
 		Id:        post.Id,
 		Content:   post.Content,
-		AuthorId:  post.Id,
+		AuthorId:  post.AuthorId,
 		CreatedAt: post.CreatedAt,
 		UpdatedAt: post.UpdatedAt,
 	})
