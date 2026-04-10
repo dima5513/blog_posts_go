@@ -71,3 +71,16 @@ func (s *postService) DeleteById(ctx context.Context, postId uuid.UUID) error {
 	}
 	return nil
 }
+
+func (s *postService) GetOwnerById(ctx context.Context, postId uuid.UUID) (uuid.UUID, error) {
+	post, err := s.postRepository.GetById(ctx, postId)
+
+	if err != nil {
+		if errors.Is(err, repository.ErrNotFoundEntity) {
+			return uuid.Nil, ErrNotFound
+		}
+		return uuid.Nil, err
+	}
+
+	return post.AuthorId, nil
+}

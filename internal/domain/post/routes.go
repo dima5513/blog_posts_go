@@ -20,6 +20,6 @@ func AddRoutes(group *echo.Group, jwtService jwt.JwtService) {
 	group.GET("", ph.GetAll)
 	group.GET("/:id", ph.GetById)
 	group.POST("", ph.Create, middleware.AuthAccessGuard(jwtService), middleware.ValidateDto[CreatePostRequestDto])
-	group.PATCH("/:id", ph.UpdateById, middleware.AuthAccessGuard(jwtService), middleware.ValidateDto[UpdatePostRequestDto])
-	group.DELETE("/:id", ph.DeleteById, middleware.AuthAccessGuard(jwtService))
+	group.PATCH("/:id", ph.UpdateById, middleware.AuthAccessGuard(jwtService), middleware.ValidateDto[UpdatePostRequestDto], middleware.CheckOwner(ps.GetOwnerById))
+	group.DELETE("/:id", ph.DeleteById, middleware.AuthAccessGuard(jwtService), middleware.CheckOwner(ps.GetOwnerById))
 }

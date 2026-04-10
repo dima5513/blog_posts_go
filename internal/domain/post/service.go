@@ -13,4 +13,5 @@ type PostService interface {
 	GetAll(ctx context.Context, filters PostFilters) ([]Post, error)
 	UpdateById(ctx context.Context, postId uuid.UUID, content types.Optional[string]) (*Post, error)
 	DeleteById(ctx context.Context, postId uuid.UUID) error
+	GetOwnerById(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 }
