@@ -26,3 +26,7 @@ func UnprocessableEntity(ctx *echo.Context, errs []validators.ValidationError) e
 func Unauthorized(ctx *echo.Context) error {
 	return ctx.String(http.StatusUnauthorized, "unauthorized")
 }
+
+func Forbidden(ctx *echo.Context) error {
+	return ctx.String(http.StatusForbidden, "forbidden")
+}
