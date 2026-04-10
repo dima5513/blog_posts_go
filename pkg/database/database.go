@@ -3,6 +3,7 @@ package database
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"sync"
 
 	"github.com/dima5513/posts-blog/internal/shared/config"
@@ -59,6 +60,11 @@ func InitDB() error {
 		}
 
 		instance = &Database{Pool: pool}
+
+		slog.Info("connection to database is successful",
+			"host", config.EnvConfig.Database.PostgresHost,
+			"port", config.EnvConfig.Database.PostgresPort,
+		)
 
 	})
 	return err
