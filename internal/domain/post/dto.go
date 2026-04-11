@@ -22,3 +22,8 @@ type CreatePostRequestDto struct {
 type UpdatePostRequestDto struct {
 	Content types.Optional[string] `json:"content" swaggertype:"string"`
 }
+
+type PaginatedPostsResponse struct {
+	Items []PostResponseDto `json:"items"`
+	Total int               `json:"total"`
+}

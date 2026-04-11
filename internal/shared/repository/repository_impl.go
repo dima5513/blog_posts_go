@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/dima5513/posts-blog/internal/shared/types"
 	"github.com/dima5513/posts-blog/pkg/database"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
@@ -28,6 +29,43 @@ func (b *Base[T]) GetMany(ctx context.Context) ([]T, error) {
 	query := fmt.Sprintf("SELECT * FROM %s", b.TableName)
 
 	return b.QueryMany(ctx, query)
+}
+
+func (b *Base[T]) GetManyPaginated(ctx context.Context, paginatedParams *types.PaginatedParams) (*types.PaginatedItemsResult[T], error) {
+
+	query := fmt.Sprintf("SELECT * from %s", b.TableName)
+
+	args := []any{}
+
+	if paginatedParams != nil {
+		args = append(args, paginatedParams.Limit, paginatedParams.Offset)
+		query += fmt.Sprintf(" LIMIT $%d OFFSET $%d", len(args)-1, len(args))
+	}
+
+	entities, err := b.QueryMany(ctx, query, args...)
+
+	if err != nil {
+		return nil, err
+	}
+
+	db := database.GetQuerierFromContext(ctx, b.DB)
+
+	totalCountQuery := fmt.Sprintf("SELECT COUNT(*) FROM %s", b.TableName)
+
+	rows, err := db.Query(ctx, totalCountQuery)
+	if err != nil {
+		return nil, err
+	}
+
+	total, err := pgx.CollectOneRow(rows, pgx.RowTo[int])
+	if err != nil {
+		return nil, err
+	}
+
+	return &types.PaginatedItemsResult[T]{
+		Items: entities,
+		Total: total,
+	}, nil
 }
 
 func (b *Base[T]) GetById(ctx context.Context, id uuid.UUID) (*T, error) {

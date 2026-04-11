@@ -38,9 +38,13 @@ func (s *postService) GetById(ctx context.Context, postId uuid.UUID) (*Post, err
 	return post, nil
 }
 
-func (s *postService) GetAll(ctx context.Context, filters PostFilters) ([]Post, error) {
-	return s.postRepository.GetWithFilters(ctx, filters)
+func (s *postService) GetManyPaginated(ctx context.Context, paginatedParams *types.PaginatedParams) (*types.PaginatedItemsResult[Post], error) {
+	return s.postRepository.GetManyPaginated(ctx, paginatedParams)
 }
+
+//func (s *postService) GetManyPaginated(ctx context.Context, filters PostFilters) ([]Post, error) {
+//	return s.postRepository.GetManyPaginated(ctx, )
+//}
 
 func (s *postService) UpdateById(ctx context.Context, postId uuid.UUID, content types.Optional[string]) (*Post, error) {
 	post, err := s.postRepository.UpdateById(

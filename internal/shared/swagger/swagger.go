@@ -2,11 +2,10 @@
 package swagger
 
 import (
-	"html/template"
-	"net/http"
-
 	"github.com/labstack/echo/v5"
 	"github.com/swaggo/swag"
+	"html/template"
+	"net/http"
 )
 
 // @title           Posts Blog API

@@ -5,8 +5,10 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strconv"
 
 	"github.com/dima5513/posts-blog/internal/shared/http_errors"
+	"github.com/dima5513/posts-blog/internal/shared/types"
 	"github.com/dima5513/posts-blog/pkg/jwt"
 	"github.com/google/uuid"
 	"github.com/labstack/echo/v5"
@@ -82,12 +84,15 @@ func (h *PostHandler) GetById(ctx *echo.Context) error {
 }
 
 // @Tags posts
-// @Param authorId query string false "Id автора для фильтрации" format(uuid)
-// @Success 200 {array} post.PostResponseDto
+// @Param page query int true "Страница"
+// @Param limit query int true "Количество"
+// @Success 200 {object} post.PaginatedPostsResponse
 // @Router /api/posts [get]
 func (h *PostHandler) GetAll(ctx *echo.Context) error {
 
 	authorIdQuery := ctx.QueryParam("authorId")
+	pageParam := ctx.QueryParam("page")
+	limitParam := ctx.QueryParam("limit")
 
 	var filters PostFilters
 
@@ -102,20 +107,38 @@ func (h *PostHandler) GetAll(ctx *echo.Context) error {
 
 	}
 
-	posts, err := h.postService.GetAll(context.Background(), filters)
+	var paginatedParams *types.PaginatedParams
+	if pageParam != "" && limitParam != "" {
+
+		page, pageParamErr := strconv.Atoi(pageParam)
+		if pageParamErr != nil {
+			return http_errors.BadRequest(ctx, errors.New("page type invalid"))
+		}
+		limit, limitParamErr := strconv.Atoi(limitParam)
+		if limitParamErr != nil {
+			return http_errors.BadRequest(ctx, errors.New("limit type invalid"))
+		}
+
+		paginatedParams = types.NewPaginatedParams(page, limit)
+	}
+
+	paginatedPostsResult, err := h.postService.GetManyPaginated(context.Background(), paginatedParams)
 
 	if err != nil {
-		fmt.Println(err)
 		switch {
 		default:
 			return http_errors.InternalServerError(ctx)
 		}
 	}
 
-	postDtos := []PostResponseDto{}
+	var paginatedResult PaginatedPostsResponse
+	paginatedResult.Total = paginatedPostsResult.Total
 
-	for _, post := range posts {
-		postDtos = append(postDtos, PostResponseDto{
+	for i := range paginatedPostsResult.Items {
+
+		post := paginatedPostsResult.Items[i]
+
+		paginatedResult.Items = append(paginatedResult.Items, PostResponseDto{
 			Id:        post.Id,
 			Content:   post.Content,
 			AuthorId:  post.AuthorId,
@@ -124,7 +147,7 @@ func (h *PostHandler) GetAll(ctx *echo.Context) error {
 		})
 	}
 
-	return ctx.JSON(http.StatusOK, postDtos)
+	return ctx.JSON(http.StatusOK, paginatedResult)
 }
 
 // @Tags posts

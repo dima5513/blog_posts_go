@@ -3,6 +3,7 @@ package repository
 import (
 	"context"
 
+	"github.com/dima5513/posts-blog/internal/shared/types"
 	"github.com/google/uuid"
 )
 
@@ -12,6 +13,7 @@ type BaseRepository[T any] interface {
 	DeleteById(ctx context.Context, id uuid.UUID) error
 	Create(ctx context.Context, fields Insertable) (*T, error)
 	UpdateById(ctx context.Context, id uuid.UUID, fields Updatable) (*T, error)
+	GetManyPaginated(ctx context.Context, paginatedParams *types.PaginatedParams) (*types.PaginatedItemsResult[T], error)
 }
 
 type Insertable interface {
