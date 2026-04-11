@@ -25,4 +25,4 @@ migrate-create:
 .PHONY: swagger-gen
 swagger-gen:
 	@echo "Generating Swagger documentation..."
-	swag init -g internal/shared/swagger/swagger.go -o docs
+	swag init -g internal/shared/swagger/swagger.go -o docs --parseDependency --parseInternal
